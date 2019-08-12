@@ -1,3 +1,14 @@
+## Why Gray mapping is the default option?
+
+The Gray mapping provides a more robust modulation scheme.
+For example:
+
+- Let us _**00**_ was transmitted. According to QPSK signal constellation, it is roughly _**0,7+0,7i**_.
+- However, let's say because of strong noise _**0,4-0,1i**_ was detected. 
+- It will be interpreted as _**11**_ in the binary mapping and _**01**_ in the Gray mapping
+
+![](https://habrastorage.org/webt/r4/pb/nd/r4pbndcjgd0fuwlmdwexj7nwbbk.png)
+
 ## How the Hard decision demodulation is implemented?
 
 The [MathWorks company provides](https://www.mathworks.com/help/comm/ref/mpskdemodulatorbaseband.html) several algorithms to demodulate BPSK, QPSK, 8-PSK and other M-PSK modulation schemes.
@@ -9,5 +20,3 @@ To reduce the number of implemented schemes the following way is used in our pro
 So, this works. We guess the complexity issues are not the critical part due to hard output demodulators are not so popular. This phenomenon depends on channel decoders properties: e.g., Convolutional codes, Turbo convolutional codes and LDPC codes work better with LLR.
 
 ## Why for the soft outputs only Approximate LLR calculation algorithm is selected 
-
-## Why Gray mapping is the default option?
