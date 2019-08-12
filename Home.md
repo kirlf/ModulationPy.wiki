@@ -36,4 +36,4 @@ So, this works. We guess the complexity issues are not the critical part due to 
 ## Why for the soft outputs only Approximate LLR calculation algorithm is selected 
 
 ## Why 8-QAM, 32-QAM (and so on) are not implemented?
- 
+ ![](https://habrastorage.org/webt/f8/np/fw/f8npfwoj4nyjx0mahjw_bajvndo.png)
