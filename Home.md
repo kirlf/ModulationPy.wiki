@@ -9,6 +9,8 @@ For example:
 
 ![](https://habrastorage.org/webt/r4/pb/nd/r4pbndcjgd0fuwlmdwexj7nwbbk.png)
 
+Yes, the situation will be symmetric if the symbol is detected as _**-0,4-0,1i**_, however, the probability of this case is smaller.
+
 ## How the Hard decision demodulation is implemented?
 
 The [MathWorks company provides](https://www.mathworks.com/help/comm/ref/mpskdemodulatorbaseband.html) several algorithms to demodulate BPSK, QPSK, 8-PSK and other M-PSK modulation schemes.
