@@ -22,3 +22,6 @@ To reduce the number of implemented schemes the following way is used in our pro
 So, this works. We guess the complexity issues are not the critical part due to hard output demodulators are not so popular. This phenomenon depends on channel decoders properties: e.g., Convolutional codes, Turbo convolutional codes and LDPC codes work better with LLR.
 
 ## Why for the soft outputs only Approximate LLR calculation algorithm is selected 
+
+## Why 8-QAM, 32-QAM (and so on) are not implemented?
+ 
