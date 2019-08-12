@@ -13,7 +13,7 @@ Yes, the situation will be symmetric if the symbol is detected as _**-0,4-0,1i**
 
 ## How the Hard decision demodulation is implemented?
 
-[MathWorks company provides](https://www.mathworks.com/help/comm/ref/mpskdemodulatorbaseband.html) several algorithms to demodulate BPSK, QPSK, 8-PSK and other M-PSK modulation schemes.
+[MathWorks company provides](https://www.mathworks.com/help/comm/ref/mpskdemodulatorbaseband.html) several algorithms to demodulate BPSK, QPSK, 8-PSK and other M-PSK modulations.
 
 To reduce the number of implemented schemes the following way is used in our project:
 - calculate LLRs (soft decision)
