@@ -77,6 +77,7 @@ print(np.mean(np.array(td)))
 >>> Modulation:
 >>>
 >>> 0.00992710177898407
+>>>
 >>> Demodulation:
 >>>
 >>> 0.004950046133995056
