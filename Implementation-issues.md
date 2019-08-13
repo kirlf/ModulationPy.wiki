@@ -8,7 +8,36 @@ where <img src="https://tex.s2cms.ru/svg/%20%5Cphi%20" alt=" \phi " /> is the ph
 
 The input <img src="https://tex.s2cms.ru/svg/%20m%20" alt=" m " /> should be in range between *0* and *M-1*.
 
-If the input is binary, the conversion from binary to decimal should be done before.   
+If the input is binary, the conversion from binary to decimal should be done before. Therefore, additional supportive method is implemented:
+
+``` python
+    def __de2bin(self, s):
+        b = []
+        for i in s:
+            a = bin(i)[2:]
+            if len(a) < np.log2(self.M):
+                a = int((np.log2(self.M) - len(a)))*'0'+a
+            if np.log2(self.M)%2 == 0:
+                a = a[::-1]
+            b.append(a)
+        return b
+```
+
+This method has an additional heuristic: the bit sequence of "even" modulation schemes (e.g., QPSK) should be read right to left. 
+
+## Why 8-QAM, 32-QAM (and so on) are not implemented?
+
+Now the QAM modulation is designed as in [**qammod** Octave function](https://octave.sourceforge.io/communications/function/qammod.html). It requires only "even" (in sense, that log2(M) is even, *M* is modulation order) modulation schemes (4-QAM, 16-QAM, 64-QAM and so on).
+
+Actually, this fact has its own reasons:
+- the modulation algorithm for these modulation schemes is universal and simple;
+- there are no "odd" modulation schemes in [popular wireless communication standards](https://www.quora.com/What-different-modulation-techniques-are-used-in-1G-2G-3G-4G-and-5G).
+
+The last thesis may relate to the error performance of the QAM modulation schemes:
+
+![](https://habrastorage.org/webt/f8/np/fw/f8npfwoj4nyjx0mahjw_bajvndo.png) 
+
+For example, the difference in error performance between 32-QAM and 64-QAM is comparable, and, hence, to switch from 16-QAM is better than to 32-QAM. Isn't it?     
 
 ## Why Gray mapping is the default option?
 
@@ -33,7 +62,6 @@ To reduce the number of implemented schemes the following way is used in our pro
 
 So, this works. We guess the complexity issues are not the critical part due to hard output demodulators are not so popular. This phenomenon depends on channel decoders properties: e.g., Convolutional codes, Turbo convolutional codes and LDPC codes work better with LLR.
 
-## Why for the soft outputs only Approximate LLR calculation algorithm is selected 
+## Why is Approximate LLR calculation algorithm default?
 
-## Why 8-QAM, 32-QAM (and so on) are not implemented?
- ![](https://habrastorage.org/webt/f8/np/fw/f8npfwoj4nyjx0mahjw_bajvndo.png)
+The decision is based on [this simulation](https://www.mathworks.com/matlabcentral/fileexchange/72392-exact-vs-approximate-llr-calculation?s_tid=prof_contriblnk). 
