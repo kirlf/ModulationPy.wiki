@@ -37,6 +37,8 @@ The last thesis may relate to the error performance of the QAM modulation scheme
 
 ![](https://habrastorage.org/webt/f8/np/fw/f8npfwoj4nyjx0mahjw_bajvndo.png) 
 
+*Bit-error ratio curves. Generated with use of [bertool](https://www.mathworks.com/help/comm/ref/bertool.html) MatLab utility*
+
 For example, the difference in error performance between 32-QAM and 64-QAM is comparable, and, hence, to switch from 16-QAM is better than to 32-QAM. Isn't it?     
 
 ## Why Gray mapping is the default option?
@@ -65,3 +67,63 @@ So, this works. We guess the complexity issues are not the critical part due to 
 ## Why is Approximate LLR calculation algorithm default?
 
 The decision is based on [this simulation](https://www.mathworks.com/matlabcentral/fileexchange/72392-exact-vs-approximate-llr-calculation?s_tid=prof_contriblnk). 
+
+Fortunately, this way allows outperforming of the [scikit-commpy (0.4.0)](https://github.com/veeresht/CommPy) implementation.
+
+``` python
+# pip install scikit-commpy
+import commpy.modulation as modulation
+from ModulationPy import *
+import time
+
+N = int(1e4)
+Nc = int(1e4)
+
+l = PSKModem(4, np.pi/3, sym_map='Gray', in_type='Binary')
+t = []
+td = []
+msg = np.random.randint(0, 2, N)
+for counter in range(Nc):
+    t1 = time.time()
+    m = l.modulate(msg)
+    t2 = time.time()
+    t.append(t2 -t1)
+    t1 = time.time()
+    l.demodulate(m)
+    t2 = time.time()
+    td.append(t2 -t1)
+print("\n Modulation:")
+print(np.mean(np.array(t)))
+print("\n Demodulation:")
+print(np.mean(np.array(td)))
+
+>>> Modulation:
+>>> 0.03592085640430451
+>>>
+>>> Demodulation:
+>>> 0.04920701501369476
+
+l = modulation.PSKModem(4)
+t = []
+td = []
+msg = np.random.randint(0, 2, N)
+for counter in range(Nc):
+    t1 = time.time()
+    m = l.modulate(msg)
+    t2 = time.time()
+    t.append(t2 -t1)
+    t1 = time.time()
+    l.demodulate(m, demod_type='soft')
+    t2 = time.time()
+    td.append(t2 -t1)
+print("\n Modulation:")
+print(np.mean(np.array(t)))
+print("\n Demodulation:")
+print(np.mean(np.array(td)))
+
+>>> Modulation:
+>>> 0.010023125553131104
+>>> 
+>>> Demodulation:
+>>> 0.19362995917797088
+```
