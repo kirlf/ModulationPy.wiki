@@ -127,3 +127,5 @@ print(np.mean(np.array(td)))
 >>> Demodulation:
 >>> 0.19362995917797088
 ```
+
+The simulation was done in https://jupyter.org/try .
