@@ -79,6 +79,9 @@ import time
 N = int(1e4)
 Nc = int(1e4)
 
+'''
+Our implementation
+'''
 l = PSKModem(4, np.pi/3, sym_map='Gray', in_type='Binary')
 t = []
 td = []
@@ -103,6 +106,9 @@ print(np.mean(np.array(td)))
 >>> Demodulation:
 >>> 0.007573961901664734
 
+'''
+scikit-commpy
+'''
 l = modulation.PSKModem(4)
 t = []
 td = []
