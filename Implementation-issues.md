@@ -98,10 +98,10 @@ print("\n Demodulation:")
 print(np.mean(np.array(td)))
 
 >>> Modulation:
->>> 0.03592085640430451
+>>> 0.013228343820571899
 >>>
 >>> Demodulation:
->>> 0.04920701501369476
+>>> 0.007573961901664734
 
 l = modulation.PSKModem(4)
 t = []
