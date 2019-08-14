@@ -1,5 +1,7 @@
 ## How is the M-PSK modulator implemented?
 
+![](https://images.livemint.com/rf/Image-621x414/LiveMint/Period2/2017/01/03/Photos/Processed/ai-kmyH--621x414@LiveMint.jpg)
+
 The mapping of into the modulation symbols is done by the [following formula](https://www.mathworks.com/help/comm/ref/comm.pskmodulator-system-object.html?s_tid=doc_ta):
 
 <p align="center" style="text-align: center;"><img align="center" src="https://tex.s2cms.ru/svg/%20r%20%3D%20exp(j%5Cphi%20%2B%20j2%5Cpi%20m%2FM)" alt=" r = exp(j\phi + j2\pi m/M)" /></p>
@@ -56,6 +58,8 @@ Yes, the situation will be symmetric if the symbol is detected as _**-0,4-0,1i**
 
 ## How the Hard decision demodulation is implemented?
 
+![](https://improvingpolice.files.wordpress.com/2019/01/download-2.jpg?w=353)
+
 [MathWorks company provides](https://www.mathworks.com/help/comm/ref/mpskdemodulatorbaseband.html) several algorithms to demodulate BPSK, QPSK, 8-PSK and other M-PSK modulations.
 
 To reduce the number of implemented schemes the following way is used in our project:
@@ -65,6 +69,8 @@ To reduce the number of implemented schemes the following way is used in our pro
 So, this works. We guess the complexity issues are not the critical part due to hard output demodulators are not so popular. This phenomenon depends on channel decoders properties: e.g., Convolutional codes, Turbo convolutional codes and LDPC codes work better with LLR.
 
 ## Why is Approximate LLR calculation algorithm default?
+
+<img src="https://external-preview.redd.it/bBWrWgR_QzrrrDK1u00Vxs3Il6PTMWFqjD8_jhc1fo4.png?auto=webp&s=5ec63899cf5cb0686b8d5078c11ed6cf27d9ecd9" width="500" />
 
 The decision is based on [this simulation](https://www.mathworks.com/matlabcentral/fileexchange/72392-exact-vs-approximate-llr-calculation?s_tid=prof_contriblnk). 
 
