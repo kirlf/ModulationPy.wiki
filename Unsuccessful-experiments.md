@@ -1,3 +1,5 @@
+<img src="https://www.awakeningfromalzheimers.com/wp-content/uploads/2017/03/kid-scientist-800x534.jpg" width="500" />
+
 ## Fast QPSK modem
 
 Based on the results of [this MatLab simulation](https://gist.github.com/kirlf/8b5fddd2feec6d666de90c39abd60f54) I made a suggestion that something like this will take a park in python also.
